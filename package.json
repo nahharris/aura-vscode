@@ -1,0 +1,53 @@
+{
+  "name": "aura-vscode",
+  "displayName": "Aura Language Support",
+  "description": "Syntax highlighting for the Aura programming language",
+  "version": "0.1.0",
+  "publisher": "nahharris",
+  "author": {
+    "name": "Hannah Harrisonn",
+    "email": "hannah@harrisonn.dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nahharris/aura-vscode"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Programming Languages"],
+  "icon": "icons/aura.png",
+  "contributes": {
+    "languages": [
+      {
+        "id": "aura",
+        "aliases": ["Aura", "aura"],
+        "extensions": [".aura"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/aura-light.png",
+          "dark": "./icons/aura-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "aura",
+        "scopeName": "source.aura",
+        "path": "./syntaxes/aura.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "aura",
+        "path": "./snippets/aura.code-snippets"
+      }
+    ]
+  },
+  "keywords": ["aura", "language", "syntax", "highlighting"],
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "Function Declaration": {
+    "prefix": "defn",
+    "body": ["defn ${1:name}(${2:params})${3: -> ${4:ReturnType}} {", "\t$0", "}"],
+    "description": "Define a function"
+  },
+  "Macro Declaration": {
+    "prefix": "defmacro",
+    "body": ["defmacro ${1:name}(${2:params})${3: -> ${4:ReturnType}} {", "\t$0", "}"],
+    "description": "Define a macro"
+  },
+  "Let Binding": {
+    "prefix": "let",
+    "body": ["let ${1:name}${2:: ${3:Type}} = ${4:value};"],
+    "description": "Create a mutable binding"
+  },
+  "Const Binding": {
+    "prefix": "const",
+    "body": ["const ${1:name}${2:: ${3:Type}} = ${4:value};"],
+    "description": "Create an immutable binding"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": ["if (${1:condition}) {", "\t$0", "}"],
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": ["if (${1:condition}) {", "\t$2", "} else {", "\t$0", "}"],
+    "description": "If-else statement"
+  },
+  "Loop": {
+    "prefix": "loop",
+    "body": ["loop {", "\t$0", "}"],
+    "description": "Infinite loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": ["loop while { ${1:condition} } do {", "\t$0", "}"],
+    "description": "While loop"
+  },
+  "Cases": {
+    "prefix": "cases",
+    "body": ["cases {", "\t~ ${1:condition} -> $2,", "\t~ true -> $0", "}"],
+    "description": "Multi-branch conditional"
+  },
+  "Closure": {
+    "prefix": "fn",
+    "body": ["{ ${1:params} -> $0 }"],
+    "description": "Anonymous function/closure"
+  },
+  "Enum Type": {
+    "prefix": "enum",
+    "body": ["def ${1:Name} = enum(${2:variant: Type})"],
+    "description": "Define an enum type"
+  },
+  "Union Type": {
+    "prefix": "union",
+    "body": ["def ${1:Name} = union(${2:Type1, Type2})"],
+    "description": "Define a union type"
+  },
+  "Struct Type": {
+    "prefix": "struct",
+    "body": ["def ${1:Name} = (${2:field: Type})"],
+    "description": "Define a struct type"
+  },
+  "Use Statement": {
+    "prefix": "use",
+    "body": ["use ${1:alias} = \"${2:module}\";"],
+    "description": "Import a module"
+  },
+  "Public Declaration": {
+    "prefix": "pub",
+    "body": ["pub $0"],
+    "description": "Make a declaration public"
+  },
+  "Match Pattern": {
+    "prefix": "match",
+    "body": ["{", "\t${1:pattern} -> $2,", "\t_ -> $0", "}(${3:value})"],
+    "description": "Pattern matching closure"
+  },
+  "List Literal": {
+    "prefix": "list",
+    "body": ["[$0]"],
+    "description": "List literal"
+  },
+  "Dict Literal": {
+    "prefix": "dict",
+    "body": ["[${1:key} = ${2:value}$0]"],
+    "description": "Dictionary literal"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": ["io.print(${1:\"$0\"});"],
+    "description": "Print to stdout"
+  },
+  "Result Ok": {
+    "prefix": "ok",
+    "body": [".ok($1)"],
+    "description": "Ok variant"
+  },
+  "Result Error": {
+    "prefix": "err",
+    "body": [".err($1)"],
+    "description": "Error variant"
+  },
+  "Option Some": {
+    "prefix": "some",
+    "body": [".some($1)"],
+    "description": "Some variant"
+  },
+  "Region Comment": {
+    "prefix": "region",
+    "body": ["// region: ${1:name}", "$0", "// endregion"],
+    "description": "Folding region"
+  }
+}
