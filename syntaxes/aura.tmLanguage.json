@@ -11,7 +11,9 @@
     { "include": "#numbers" },
     { "include": "#identifiers" },
     { "include": "#operators" },
-    { "include": "#punctuation" }
+    { "include": "#punctuation" },
+    { "include": "#atoms" },
+    { "include": "#dot-identifiers" }
   ],
   "repository": {
     "comments": {
@@ -35,16 +37,12 @@
     "keywords": {
       "patterns": [
         {
-          "name": "keyword.control.aura",
-          "match": "\\b(if|else|cases|loop|while|do|then|finally|return|break|continue)\\b"
-        },
-        {
           "name": "keyword.declaration.aura",
-          "match": "\\b(let|const|fn|def|defn|defmacro|type|macro|pub|use)\\b"
+          "match": "\\b(let|const|defn|defmacro|def|pub|use)\\b"
         },
         {
           "name": "keyword.other.aura",
-          "match": "\\b(template|enum|union|interface)\\b"
+          "match": "\\b(enum|union|interface|Func)\\b"
         }
       ]
     },
@@ -66,10 +64,6 @@
     },
     "types": {
       "patterns": [
-        {
-          "name": "support.type.builtin.aura",
-          "match": "\\b(Int|Float|Bool|String|Void|List|Dict|Func|Option|Result|Iterable|any)\\b"
-        },
         {
           "name": "entity.name.type.aura",
           "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
@@ -116,24 +110,8 @@
     "identifiers": {
       "patterns": [
         {
-          "name": "variable.parameter.aura",
-          "match": "\\b[a-z_][a-zA-Z0-9_]*(?=\\s*:)"
-        },
-        {
           "name": "entity.name.function.aura",
           "match": "\\b[a-z_][a-zA-Z0-9_]*(?=\\s*\\()"
-        },
-        {
-          "name": "entity.name.function.aura",
-          "match": "(?<=defn\\s+)[a-z_][a-zA-Z0-9_]*"
-        },
-        {
-          "name": "entity.name.function.macro.aura",
-          "match": "(?<=defmacro\\s+)[a-z_][a-zA-Z0-9_]*"
-        },
-        {
-          "name": "entity.name.type.alias.aura",
-          "match": "(?<=def\\s+)[A-Z][a-zA-Z0-9_]*"
         },
         {
           "name": "variable.other.aura",
@@ -157,7 +135,11 @@
         },
         {
           "name": "keyword.operator.logical.aura",
-          "match": "(&&|\\|\\|!)"
+          "match": "(&&|\\|\\|)"
+        },
+        {
+          "name": "keyword.operator.logical.not.aura",
+          "match": "!"
         },
         {
           "name": "keyword.operator.range.aura",
@@ -174,14 +156,6 @@
         {
           "name": "keyword.operator.force-unwrap.aura",
           "match": "!!"
-        },
-        {
-          "name": "keyword.operator.increment-decrement.aura",
-          "match": "(\\+\\+|\\-\\-)"
-        },
-        {
-          "name": "keyword.operator.guard.aura",
-          "match": "~"
         },
         {
           "name": "keyword.operator.type.annotation.aura",
@@ -214,10 +188,6 @@
         {
           "name": "punctuation.terminator.semicolon.aura",
           "match": ";"
-        },
-        {
-          "name": "punctuation.accessor.dot.aura",
-          "match": "\\.(?!\\.)"
         }
       ]
     },

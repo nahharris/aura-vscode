@@ -35,26 +35,25 @@ Syntax highlighting and snippets for the [Aura](https://github.com/nahharris/aur
 | `defmacro` | Macro declaration |
 | `let` | Mutable binding |
 | `const` | Immutable binding |
-| `if` | If statement |
-| `ifelse` | If-else statement |
-| `loop` | Infinite loop |
-| `while` | While loop |
-| `cases` | Multi-branch conditional |
-| `fn` | Closure/anonymous function |
+| `block` | Block expression |
 | `enum` | Enum type definition |
 | `union` | Union type definition |
 | `struct` | Struct type definition |
 | `use` | Import statement |
-| `match` | Pattern matching closure |
+| `pub` | Public declaration |
+| `list` | List literal |
+| `tuple` | Tuple literal |
+| `atom` | Atom literal |
+| `variant` | Variant constructor |
 | `region` | Folding region |
 
 ## Supported Syntax
 
-- Keywords: `let`, `const`, `fn`, `def`, `defn`, `defmacro`, `type`, `macro`, `pub`, `use`, `if`, `else`, `cases`, `loop`, `while`, `return`, `break`, `continue`
-- Types: `Int`, `Float`, `Bool`, `String`, `Void`, `List`, `Dict`, `Func`, `Option`, `Result`, `Iterable`, `any`
+- Keywords: `let`, `const`, `def`, `defn`, `defmacro`, `pub`, `use`, `enum`, `union`, `interface`, `Func`
 - Literals: integers, floats, booleans, `null`, strings with interpolation
 - Operators: arithmetic, comparison, logical, range (`..`), safe navigation (`?.`), elvis (`?:`), force unwrap (`!!`)
 - Comments: line (`//`) and block (`/* */`)
+- Special: atoms (`'name`), variant constructors (`.Name`)
 
 ## License
 
