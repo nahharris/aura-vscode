@@ -36,7 +36,11 @@
   },
   "onEnterRules": [
     {
-      "beforeText": "^\\s*(let|const|def|defn|defmacro|fn|if|else|cases|loop|while)\\b.*\\{\\s*$",
+      "beforeText": "^\\s*(doc\\[[^\\]]*\\]\\s+)?(def|defmacro)\\b.*\\{\\s*$",
+      "action": { "indent": "indent" }
+    },
+    {
+      "beforeText": "^\\s*[a-z_][a-zA-Z0-9_]*\\s*\\{\\s*$",
       "action": { "indent": "indent" }
     }
   ]

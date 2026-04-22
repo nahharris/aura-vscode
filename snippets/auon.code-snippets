@@ -1,0 +1,52 @@
+{
+  "Manifest": {
+    "prefix": "manifest",
+    "body": [
+      "name = \"${1:pkg}\",",
+      "version = \"${2:0.1.0}\",",
+      "kind = .${3:library},",
+      "dependencies = [${4:}]"
+    ],
+    "description": "Project AUON manifest"
+  },
+  "Root Struct": {
+    "prefix": "struct",
+    "body": ["${1:name} = ${2:value},", "$0"],
+    "description": "Root-omitted AUON struct"
+  },
+  "Struct Literal": {
+    "prefix": "parstruct",
+    "body": ["(${1:name} = ${2:value})"],
+    "description": "Wrapped AUON struct"
+  },
+  "Root Dict": {
+    "prefix": "dict",
+    "body": ["\"${1:key}\" = ${2:value},", "$0"],
+    "description": "Root-omitted AUON dict"
+  },
+  "List": {
+    "prefix": "list",
+    "body": ["[${1:value}]"],
+    "description": "AUON list"
+  },
+  "Tuple": {
+    "prefix": "tuple",
+    "body": ["(${1:first}, ${2:second})"],
+    "description": "AUON tuple"
+  },
+  "Variant": {
+    "prefix": "variant",
+    "body": [".${1:name}"],
+    "description": "AUON variant without payload"
+  },
+  "Variant With Payload": {
+    "prefix": "variant1",
+    "body": [".${1:name}(${2:value})"],
+    "description": "AUON variant with one payload value"
+  },
+  "Char": {
+    "prefix": "char",
+    "body": ["'${1:a}'"],
+    "description": "AUON char"
+  }
+}

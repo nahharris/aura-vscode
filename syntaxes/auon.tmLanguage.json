@@ -1,0 +1,125 @@
+{
+  "scopeName": "source.auon",
+  "name": "AUON",
+  "fileTypes": [".auon"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#chars" },
+    { "include": "#numbers" },
+    { "include": "#aliases" },
+    { "include": "#variants" },
+    { "include": "#fields" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.auon",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.auon",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": [
+            { "include": "#comments" }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.auon",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.auon",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.auon",
+          "match": "'(?:\\\\.|[^\\\\'])'"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.auon",
+          "match": "(?<![\\w.])-?\\d[\\d_]*\\.[\\d_]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.auon",
+          "match": "(?<![\\w.])-?\\d[\\d_]*\\b"
+        }
+      ]
+    },
+    "aliases": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.auon",
+          "match": "\\btrue\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.auon",
+          "match": "\\bfalse\\b"
+        },
+        {
+          "name": "constant.language.null.auon",
+          "match": "\\bnull\\b"
+        }
+      ]
+    },
+    "variants": {
+      "patterns": [
+        {
+          "name": "constant.other.variant.auon",
+          "match": "\\.[a-z_][a-zA-Z0-9_]*"
+        }
+      ]
+    },
+    "fields": {
+      "patterns": [
+        {
+          "name": "variable.other.member.auon",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*(?=\\s*=)"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.auon",
+          "match": "="
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.bracket.square.auon",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.bracket.round.auon",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.separator.comma.auon",
+          "match": ","
+        }
+      ]
+    }
+  }
+}

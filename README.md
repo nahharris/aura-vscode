@@ -1,11 +1,12 @@
 # Aura VS Code Extension
 
-Syntax highlighting and snippets for the [Aura](https://github.com/nahharris/aura) programming language in Visual Studio Code.
+Syntax highlighting and snippets for [Aura](https://github.com/nahharris/aura) source files and AUON data files in Visual Studio Code.
 
 ## Features
 
 - Syntax highlighting for Aura files (`.aura`)
-- Code snippets for common constructs
+- Syntax highlighting for AUON files (`.auon`)
+- Code snippets for common Aura and AUON constructs
 - Bracket matching and auto-closing
 - Comment toggling (`//` and `/* */`)
 - Auto-indentation
@@ -27,33 +28,61 @@ Syntax highlighting and snippets for the [Aura](https://github.com/nahharris/aur
 3. In VS Code, run "Extensions: Install from VSIX..." from the Command Palette
 4. Select the generated `.vsix` file
 
-## Snippets
+## Aura Snippets
 
 | Prefix | Description |
 |--------|-------------|
-| `defn` | Function declaration |
+| `def` | Function declaration |
 | `defmacro` | Macro declaration |
-| `let` | Mutable binding |
-| `const` | Immutable binding |
+| `def=` | Value declaration |
+| `docdef` | Documented function declaration |
 | `block` | Block expression |
-| `enum` | Enum type definition |
-| `union` | Union type definition |
-| `struct` | Struct type definition |
 | `use` | Import statement |
-| `pub` | Public declaration |
+| `calllabels` | Call with labeled trailing closures |
+| `macrocall` | Macro application |
+| `label` | Label expression |
+| `static` | Static type marker |
 | `list` | List literal |
 | `tuple` | Tuple literal |
-| `atom` | Atom literal |
+| `struct` | Struct literal |
+| `dict` | Dict literal |
+| `char` | Char literal |
 | `variant` | Variant constructor |
 | `region` | Folding region |
 
-## Supported Syntax
+## AUON Snippets
 
-- Keywords: `let`, `const`, `def`, `defn`, `defmacro`, `pub`, `use`, `enum`, `union`, `interface`, `Func`
-- Literals: integers, floats, booleans, `null`, strings with interpolation
-- Operators: arithmetic, comparison, logical, range (`..`), safe navigation (`?.`), elvis (`?:`), force unwrap (`!!`)
+| Prefix | Description |
+|--------|-------------|
+| `manifest` | `project.auon` manifest skeleton |
+| `struct` | Root-omitted struct |
+| `parstruct` | Wrapped struct |
+| `dict` | Root-omitted dict |
+| `list` | List |
+| `tuple` | Tuple |
+| `variant` | Variant without payload |
+| `variant1` | Variant with one payload value |
+| `char` | Char |
+
+## Supported Aura Syntax
+
+- Top-level declarations: `def`, `defmacro`, `use`
+- Attributes and static syntax: `doc[...]`, `static`, `_`
+- Calls and macro application: static args, labeled trailing closures, `macro_name node`, `macro_name[args] node`
+- Literals: integers, floats, chars, strings, dot variants, tuples, structs, lists, dicts
+- Aliases: `true`, `false`, `null`
 - Comments: line (`//`) and block (`/* */`)
-- Special: atoms (`'name`), variant constructors (`.Name`)
+- Special: label expressions (`label[.name] { ... }`)
+
+## Supported AUON Syntax
+
+- One value per `.auon` file
+- Primitive values: ints, floats, strings, chars
+- Compound values: tuples, structs, lists, dicts
+- Variants: `.ok`, `.err("bad")`
+- Aliases: `true`, `false`, `null`
+- Root wrapper omission for list, struct, and dict documents
+- Comments: line (`//`) and block (`/* */`)
 
 ## License
 

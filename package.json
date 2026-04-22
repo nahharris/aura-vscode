@@ -1,7 +1,7 @@
 {
   "name": "aura-vscode",
   "displayName": "Aura Language Support",
-  "description": "Syntax highlighting for the Aura programming language",
+  "description": "Syntax highlighting for Aura and AUON",
   "version": "0.1.0",
   "publisher": "nahharris",
   "author": {
@@ -29,6 +29,16 @@
           "light": "./icons/aura-light.png",
           "dark": "./icons/aura-dark.png"
         }
+      },
+      {
+        "id": "auon",
+        "aliases": ["AUON", "auon"],
+        "extensions": [".auon"],
+        "configuration": "./auon-language-configuration.json",
+        "icon": {
+          "light": "./icons/aura-light.png",
+          "dark": "./icons/aura-dark.png"
+        }
       }
     ],
     "grammars": [
@@ -36,16 +46,25 @@
         "language": "aura",
         "scopeName": "source.aura",
         "path": "./syntaxes/aura.tmLanguage.json"
+      },
+      {
+        "language": "auon",
+        "scopeName": "source.auon",
+        "path": "./syntaxes/auon.tmLanguage.json"
       }
     ],
     "snippets": [
       {
         "language": "aura",
         "path": "./snippets/aura.code-snippets"
+      },
+      {
+        "language": "auon",
+        "path": "./snippets/auon.code-snippets"
       }
     ]
   },
-  "keywords": ["aura", "language", "syntax", "highlighting"],
+  "keywords": ["aura", "auon", "language", "syntax", "highlighting"],
   "galleryBanner": {
     "color": "#1a1a2e",
     "theme": "dark"

@@ -1,53 +1,53 @@
 {
   "Function Declaration": {
-    "prefix": "defn",
-    "body": ["defn ${1:name}(${2:params})${3: -> ${4:ReturnType}} {", "\t$0", "}"],
+    "prefix": "def",
+    "body": ["def ${1:name}(${2:params}) -> ${3:ReturnType} {", "\t$0", "}"],
     "description": "Define a function"
   },
   "Macro Declaration": {
     "prefix": "defmacro",
-    "body": ["defmacro ${1:name}(${2:params})${3: -> ${4:ReturnType}} {", "\t$0", "}"],
+    "body": ["defmacro[${1:T}] ${2:name}(${3:node}: ${4:Expr[T]}) -> ${5:Expr[T]} {", "\t$0", "}"],
     "description": "Define a macro"
   },
-  "Let Binding": {
-    "prefix": "let",
-    "body": ["let ${1:name}${2:: ${3:Type}} = ${4:value};"],
-    "description": "Create a mutable binding"
+  "Value Declaration": {
+    "prefix": "def=",
+    "body": ["def ${1:name} = ${2:value}"],
+    "description": "Define a value"
   },
-  "Const Binding": {
-    "prefix": "const",
-    "body": ["const ${1:name}${2:: ${3:Type}} = ${4:value};"],
-    "description": "Create an immutable binding"
+  "Documented Function": {
+    "prefix": "docdef",
+    "body": ["doc[\"${1:# ${2:name}\\n\\n${3:Description}}\"] def ${2:name}(${4:params}) -> ${5:ReturnType} {", "\t$0", "}"],
+    "description": "Define a documented function"
   },
   "Block Expression": {
     "prefix": "block",
     "body": ["{", "\t$0", "}"],
     "description": "Block expression"
   },
-  "Enum Type": {
-    "prefix": "enum",
-    "body": ["def ${1:Name} = enum(${2:variant: Type});"],
-    "description": "Define an enum type"
-  },
-  "Union Type": {
-    "prefix": "union",
-    "body": ["def ${1:Name} = union(${2:Type1, Type2});"],
-    "description": "Define a union type"
-  },
-  "Struct Type": {
-    "prefix": "struct",
-    "body": ["def ${1:Name} = (${2:field: Type});"],
-    "description": "Define a struct type"
-  },
   "Use Statement": {
     "prefix": "use",
-    "body": ["use ${1:alias} = \"${2:module}\";"],
+    "body": ["use ${1:alias} = \"${2:./module}\""],
     "description": "Import a module"
   },
-  "Public Declaration": {
-    "prefix": "pub",
-    "body": ["pub $0"],
-    "description": "Make a declaration public"
+  "Labeled Closure Call": {
+    "prefix": "calllabels",
+    "body": ["${1:callee}(${2:args}) ${3:then} {", "\t$0", "} ${4:else} {", "\t", "}"],
+    "description": "Call with labeled trailing closures"
+  },
+  "Macro Application": {
+    "prefix": "macrocall",
+    "body": ["${1:macro_name}${2:[${3:T}] }${4:node}"],
+    "description": "Apply a macro to one node"
+  },
+  "Label Expression": {
+    "prefix": "label",
+    "body": ["label[.${1:name}] {", "\t$0", "}"],
+    "description": "Create a label expression"
+  },
+  "Static Parameter": {
+    "prefix": "static",
+    "body": ["static ${1:T}"],
+    "description": "Static type position"
   },
   "List Literal": {
     "prefix": "list",
@@ -59,10 +59,20 @@
     "body": ["($0)"],
     "description": "Tuple literal"
   },
-  "Atom": {
-    "prefix": "atom",
-    "body": ["'${1:name}"],
-    "description": "Atom literal"
+  "Struct Literal": {
+    "prefix": "struct",
+    "body": ["(${1:name} = ${2:value})"],
+    "description": "Struct literal"
+  },
+  "Dict Literal": {
+    "prefix": "dict",
+    "body": ["[${1:key} = ${2:value}]"],
+    "description": "Dict literal"
+  },
+  "Char Literal": {
+    "prefix": "char",
+    "body": ["'${1:a}'"],
+    "description": "Char literal"
   },
   "Variant": {
     "prefix": "variant",
