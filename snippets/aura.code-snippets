@@ -79,6 +79,11 @@
     "body": [".${1:name}"],
     "description": "Variant constructor"
   },
+  "Variant Struct Payload": {
+    "prefix": "variantstruct",
+    "body": [".${1:name}(${2:field} = ${3:value})"],
+    "description": "Variant constructor with struct-payload sugar"
+  },
   "Region Comment": {
     "prefix": "region",
     "body": ["// region: ${1:name}", "$0", "// endregion"],

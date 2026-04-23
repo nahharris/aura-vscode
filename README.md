@@ -48,6 +48,7 @@ Syntax highlighting and snippets for [Aura](https://github.com/nahharris/aura) s
 | `dict` | Dict literal |
 | `char` | Char literal |
 | `variant` | Variant constructor |
+| `variantstruct` | Variant constructor with struct-payload sugar |
 | `region` | Folding region |
 
 ## AUON Snippets
@@ -70,6 +71,7 @@ Syntax highlighting and snippets for [Aura](https://github.com/nahharris/aura) s
 - Attributes and static syntax: `doc[...]`, `static`, `_`
 - Calls and macro application: static args, labeled trailing closures, `macro_name node`, `macro_name[args] node`
 - Literals: integers, floats, chars, strings, dot variants, tuples, structs, lists, dicts
+- Struct-payload variants: `.err(message = "oops", code = 500)`
 - Aliases: `true`, `false`, `null`
 - Comments: line (`//`) and block (`/* */`)
 - Special: label expressions (`label[.name] { ... }`)
